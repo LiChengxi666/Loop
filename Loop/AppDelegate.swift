@@ -68,7 +68,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
         log.default(#function)
 
-        completionHandler(loopAppManager.handleRemoteNotification(userInfo as? [String: AnyObject]) ? .noData : .failed)
+        loopAppManager.handleRemoteNotification(userInfo, fetchCompletionHandler: completionHandler)
     }
 
     // MARK: - UIApplicationDelegate - Interface

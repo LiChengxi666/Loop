@@ -360,6 +360,10 @@
 		A9CBE45C248ACC03008E7BA2 /* SettingsStore+SimulatedCoreData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9CBE45B248ACC03008E7BA2 /* SettingsStore+SimulatedCoreData.swift */; };
 		A9CE912224CA032E00302A40 /* NSUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 430B29892041F54A00BA9F93 /* NSUserDefaults.swift */; };
 		A9D5C5B625DC6C6A00534873 /* LoopAppManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D5C5B525DC6C6A00534873 /* LoopAppManager.swift */; };
+		AA2026121300000000000201 /* AiServerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2026121300000000000101 /* AiServerProtocol.swift */; };
+		AA2026121300000000000202 /* AiServerConfigStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2026121300000000000102 /* AiServerConfigStore.swift */; };
+		AA2026121300000000000203 /* AiServerRelayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2026121300000000000103 /* AiServerRelayManager.swift */; };
+		AA2026121300000000000204 /* AiServerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2026121300000000000104 /* AiServerSettingsView.swift */; };
 		A9DAE7D02332D77F006AE942 /* LoopTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9DAE7CF2332D77F006AE942 /* LoopTests.swift */; };
 		A9DCF32A25B0FABF00C89088 /* LoopUIColorPalette+Default.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9DCF2D525B0F3C500C89088 /* LoopUIColorPalette+Default.swift */; };
 		A9DF02CB24F72B9E00B7C988 /* CriticalEventLogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9DF02CA24F72B9E00B7C988 /* CriticalEventLogTests.swift */; };
@@ -1167,6 +1171,10 @@
 		A9CBE459248ACBE1008E7BA2 /* DosingDecisionStore+SimulatedCoreData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DosingDecisionStore+SimulatedCoreData.swift"; sourceTree = "<group>"; };
 		A9CBE45B248ACC03008E7BA2 /* SettingsStore+SimulatedCoreData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsStore+SimulatedCoreData.swift"; sourceTree = "<group>"; };
 		A9D5C5B525DC6C6A00534873 /* LoopAppManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopAppManager.swift; sourceTree = "<group>"; };
+		AA2026121300000000000101 /* AiServerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AiServerProtocol.swift; path = "AiServer/AiServerProtocol.swift"; sourceTree = "<group>"; };
+		AA2026121300000000000102 /* AiServerConfigStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AiServerConfigStore.swift; path = "AiServer/AiServerConfigStore.swift"; sourceTree = "<group>"; };
+		AA2026121300000000000103 /* AiServerRelayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AiServerRelayManager.swift; path = "AiServer/AiServerRelayManager.swift"; sourceTree = "<group>"; };
+		AA2026121300000000000104 /* AiServerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AiServerSettingsView.swift; path = "AiServerSettingsView.swift"; sourceTree = "<group>"; };
 		A9DAE7CF2332D77F006AE942 /* LoopTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoopTests.swift; sourceTree = "<group>"; };
 		A9DCF2D525B0F3C500C89088 /* LoopUIColorPalette+Default.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LoopUIColorPalette+Default.swift"; sourceTree = "<group>"; };
 		A9DF02CA24F72B9E00B7C988 /* CriticalEventLogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CriticalEventLogTests.swift; sourceTree = "<group>"; };
@@ -1991,6 +1999,7 @@
 				438D42FA1D7D11A4003244B0 /* PredictionInputEffectTableViewCell.swift */,
 				439706E522D2E84900C81566 /* PredictionSettingTableViewCell.swift */,
 				1DE09BA824A3E23F009EE9F9 /* SettingsView.swift */,
+				AA2026121300000000000104 /* AiServerSettingsView.swift */,
 				DDC389FB2A2BC6670066E2E8 /* SettingsView+algorithmExperimentsSection.swift */,
 				C1DE5D22251BFC4D00439E49 /* SimpleBolusView.swift */,
 				43F64DD81D9C92C900D24DC6 /* TitleSubtitleTableViewCell.swift */,
@@ -2018,6 +2027,9 @@
 				89CA2B3C226E6B13004D9350 /* LocalTestingScenariosManager.swift */,
 				A9C62D862331703000535612 /* LoggingServicesManager.swift */,
 				A9D5C5B525DC6C6A00534873 /* LoopAppManager.swift */,
+				AA2026121300000000000101 /* AiServerProtocol.swift */,
+				AA2026121300000000000102 /* AiServerConfigStore.swift */,
+				AA2026121300000000000103 /* AiServerRelayManager.swift */,
 				43A567681C94880B00334FAC /* LoopDataManager.swift */,
 				43C094491CACCC73001F6403 /* NotificationManager.swift */,
 				A97F250725E056D500F0EE19 /* OnboardingManager.swift */,
@@ -3431,6 +3443,10 @@
 				43B260491ED248FB008CAA77 /* CarbEntryTableViewCell.swift in Sources */,
 				142CB75B2A60BFC30075748A /* FavoriteFoodsView.swift in Sources */,
 				A9D5C5B625DC6C6A00534873 /* LoopAppManager.swift in Sources */,
+				AA2026121300000000000201 /* AiServerProtocol.swift in Sources */,
+				AA2026121300000000000202 /* AiServerConfigStore.swift in Sources */,
+				AA2026121300000000000203 /* AiServerRelayManager.swift in Sources */,
+				AA2026121300000000000204 /* AiServerSettingsView.swift in Sources */,
 				4302F4E11D4E9C8900F0FCAF /* TextFieldTableViewController.swift in Sources */,
 				1452F4AB2A851EDF00F8B9E4 /* AddEditFavoriteFoodView.swift in Sources */,
 				C1742332259BEADC00399C9D /* ManualEntryDoseView.swift in Sources */,

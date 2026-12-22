@@ -89,6 +89,7 @@ public struct SettingsView: View {
                     }
                 }
                 Group {
+                    aiServerSection
                     if viewModel.servicesViewModel.showServices {
                         servicesSection
                     }
@@ -380,6 +381,26 @@ extension SettingsView {
             }
     }
     
+    private var aiServerSection: some View {
+        Section(header: SectionHeader(label: "AI 中转站")) {
+            NavigationLink(destination: AiServerSettingsView(manager: AiServerRelayManager.shared)) {
+                LargeButton(
+                    action: {},
+                    includeArrow: false,
+                    imageView: Image(systemName: "antenna.radiowaves.left.and.right")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 28)
+                        .foregroundColor(.accentColor),
+                    label: "AI 中转站联动",
+                    descriptiveText: AiServerRelayManager.shared.config.isReady
+                        ? "已启用 · \(AiServerRelayManager.shared.config.deviceId)"
+                        : "点击配置状态上报与远程指令"
+                )
+            }
+        }
+    }
+
     private var servicesSection: some View {
         Section(header: SectionHeader(label: NSLocalizedString("Services", comment: "The title of the services section in settings"))) {
             ForEach(viewModel.servicesViewModel.activeServices().indices, id: \.self) { index in

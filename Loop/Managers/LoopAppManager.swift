@@ -217,6 +217,10 @@ class LoopAppManager: NSObject {
         )
         settingsManager.deviceStatusProvider = deviceDataManager
         settingsManager.displayGlucosePreference = deviceDataManager.displayGlucosePreference
+        let ddm = deviceDataManager!
+        Task { @MainActor in
+            AiServerRelayManager.shared.attach(deviceDataManager: ddm)
+        }
 
 
         overrideHistory.delegate = self
@@ -355,10 +359,19 @@ class LoopAppManager: NSObject {
         }
         settingsManager?.didBecomeActive()
         deviceDataManager?.didBecomeActive()
+        Task { @MainActor in
+            AiServerRelayManager.shared.didBecomeActive()
+        }
         alertManager.inferDeliveredLoopNotRunningNotifications()
         
         widgetLog.default("Refreshing widget. Reason: App didBecomeActive")
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    func didEnterBackground() {
+        Task { @MainActor in
+            AiServerRelayManager.shared.didEnterBackground()
+        }
     }
 
     // MARK: - Remote Notification
@@ -366,6 +379,9 @@ class LoopAppManager: NSObject {
     func remoteNotificationRegistrationDidFinish(_ result: Result<Data,Error>) {
         if case .success(let token) = result {
             log.default("DeviceToken: %{public}@", token.hexadecimalString)
+            Task { @MainActor in
+                AiServerRelayManager.shared.didRegisterForRemoteNotifications(deviceToken: token)
+            }
         }
         // Can arrive while the launch is deferred until protected data is available
         guard let settingsManager else {
@@ -386,6 +402,16 @@ class LoopAppManager: NSObject {
         }
         deviceDataManager?.servicesManager.handleRemoteNotification(notification)
         return true
+    }
+
+    func handleRemoteNotification(_ userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+        Task { @MainActor in
+            let handledByAiServer = await AiServerRelayManager.shared.handleSilentPush(userInfo)
+            if !handledByAiServer, let dict = userInfo as? [String: AnyObject] {
+                deviceDataManager?.servicesManager.handleRemoteNotification(dict)
+            }
+            completionHandler(.newData)
+        }
     }
     
     // MARK: - Deeplinking
