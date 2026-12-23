@@ -44,6 +44,26 @@ Please understand that this project:
 
 See [Loop Docs](https://loopkit.github.io/loopdocs/) for the exact models and requirements.
 
+# AI Server Sync Fork (`feat/aiserver-sync`)
+
+This branch extends Loop with **AI Server relay integration** while preserving full compatibility with upstream Loop pump and CGM plugins (including Omnipod DASH/Eros, Medtrum Nano, Dana, and Minimed):
+
+- **Relay Status Reporting**: Periodically uploads glucose, trend, IOB, COB, loop mode, pump connection state, and active therapy profile snapshots to the AI Server relay.
+- **Remote Command Execution & Receipts**: Polls pending commands from the relay (`BOLUS`, `CARBS`, `BASAL`, `EXTENDED`, `LOOP`, `TEMPTARGET`, `BG`, `PROFILE_SYNC`, `PROFILE_UPDATE`), executes them through Loop's safety limits, and posts execution receipts back.
+- **Bidirectional Therapy Profile Sync**: Reports canonical `mg/dL` therapy profiles (basal, ISF, CR, target ranges, DIA, max bolus/basal, suspend threshold) and applies validated `PROFILE_UPDATE` patches directly to Loop therapy settings.
+- **APNs Background Wakeups**: Supports silent push wakeups from the relay server when the iPhone is locked or Loop is in the background.
+- **Optional Nightscout API Secret**: Paired with forked `NightscoutRemoteCGM` and `NightscoutService` submodules to allow connecting to read-only/open Nightscout instances without an API secret.
+
+## Building & Deploying
+
+Do not build this repository standalone. Always build through the companion workspace repository on the **`feat/aiserver-sync`** branch, which automatically pulls all required submodules:
+
+```bash
+git clone -b feat/aiserver-sync --recurse-submodules https://github.com/LiChengxi666/LoopWorkspace.git
+```
+
+See the full Mac/Xcode and GitHub Actions (TestFlight) deployment guide in [LiChengxi666/LoopWorkspace README](https://github.com/LiChengxi666/LoopWorkspace/blob/feat/aiserver-sync/README.md).
+
 # Documentation
 
 Please visit the [Loop Docs](https://loopkit.github.io/loopdocs/) for installation, algorithm, and other details. Loop is built from [LoopWorkspace](https://github.com/LoopKit/LoopWorkspace), in a web browser with GitHub Actions or on a Mac with Xcode.
